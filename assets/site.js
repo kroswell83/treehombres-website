@@ -91,21 +91,25 @@
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const fd = new FormData(form);
+    // One "Phone or email" box: work out which one they typed.
+    // (falls back to the old Phone box, so an older cached page still works)
+    const contact = (fd.get('contact') || fd.get('phone') || '').trim();
+    const isEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact);
     const data = {
       name: (fd.get('name') || '').trim(),
-      phone: (fd.get('phone') || '').trim(),
-      email: (fd.get('email') || '').trim(),
+      phone: isEmail ? '' : contact,
+      email: isEmail ? contact : '',
       address: (fd.get('address') || '').trim(),
-      services: fd.getAll('services'),
       details: (fd.get('details') || '').trim(),
+      services: fd.getAll('services'),
       website: (fd.get('website') || '').trim(),
       page: location.pathname
     };
-    if (!data.name || !data.phone || !data.address) {
-      return show('err', 'Please fill in your name, phone, and property address.');
+    if (!data.name || !contact) {
+      return show('err', 'Please fill in your name and a phone number or email.');
     }
-    if (data.phone.replace(/\D/g, '').length < 10) {
-      return show('err', 'Please enter a phone number with area code.');
+    if (!isEmail && contact.replace(/\D/g, '').length < 10) {
+      return show('err', 'Please enter a phone number with area code, or an email address.');
     }
     btn.disabled = true; btn.textContent = 'Sending...'; msg.className = ''; msg.textContent = '';
     try {

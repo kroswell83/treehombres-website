@@ -326,3 +326,15 @@ a.photo-link:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
 
 /* ---- Nov 24: /tree-service 2x2 service cards ---- */
 @media(min-width:821px){.covers.covers-2{grid-template-columns:repeat(2,1fr)}}
+
+/* ---- Dec 3: short form with "Need help right away?" Call / Text ---- */
+.helpnow{margin:0 0 14px}
+.helpnow .hn-title{font-family:'Bitter',Georgia,serif;font-weight:800;font-size:22px;line-height:1.2;color:var(--forest);margin:0 0 10px}
+.helpnow .hn-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.helpnow a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:12px;font-weight:700;font-size:17px;text-decoration:none;transition:filter .15s}
+.helpnow a:hover{filter:brightness(1.06)}
+.helpnow .hn-call{background:var(--olive);color:#fff}
+.helpnow .hn-text{background:#fff;color:var(--forest);border:2px solid var(--olive)}
+.helpnow a:focus-visible{outline:3px solid var(--olive);outline-offset:2px}
+.or-line{display:flex;align-items:center;gap:10px;color:#6b6f63;font-size:14px;margin:2px 0 12px}
+.or-line:before,.or-line:after{content:"";flex:1;height:1px;background:#e3dfd2}
