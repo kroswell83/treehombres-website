@@ -29,25 +29,28 @@ export async function onRequestPost({ request, env }) {
   const services = (Array.isArray(body.services) ? body.services : [])
     .map(s => clip(s, 60)).filter(Boolean).slice(0, 10);
 
-  if (!name || !phone || !address) {
-    return json({ error: 'Please fill in your name, phone, and property address.' }, 400);
-  }
-  if (phone.replace(/\D/g, '').length < 10) {
-    return json({ error: 'Please enter a phone number with area code.' }, 400);
-  }
+  // The form asks for "Phone or email" (Dec 3). Address and details are optional now.
   const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+  const phoneOk = phone.replace(/\D/g, '').length >= 10;
+  if (!name || (!phone && !email)) {
+    return json({ error: 'Please fill in your name and a phone number or email.' }, 400);
+  }
+  if (!phoneOk && !emailOk) {
+    return json({ error: 'Please enter a phone number with area code, or an email address.' }, 400);
+  }
 
   const to = String(env.LEAD_EMAIL).split(',').map(s => s.trim()).filter(Boolean);
   const text =
     'New quote request from the website.\n\n' +
     'Name: ' + name + '\n' +
-    'Phone: ' + phone + '\n' +
-    'Email: ' + (email || '(not given)') + '\n' +
-    'Property: ' + address + '\n' +
+    'Phone: ' + (phoneOk ? phone : '(not given)') + '\n' +
+    'Email: ' + (emailOk ? email : '(not given)') + '\n' +
+    'Property: ' + (address || '(not given - ask when you reach out)') + '\n' +
     'Services: ' + (services.length ? services.join(', ') : '(none checked)') + '\n' +
     'Sent from: treehombres.com' + (page || '/') + '\n\n' +
     'Details:\n' + (details || '(none)') + '\n\n' +
     (emailOk ? 'Reply to this email to answer the customer directly.' : 'No email given. Call or text them back.');
+  const reach = address || (phoneOk ? phone : email);
 
   try {
     const r = await fetch('https://api.resend.com/emails', {
@@ -56,7 +59,7 @@ export async function onRequestPost({ request, env }) {
       body: JSON.stringify({
         from: 'Tree Hombres Website <quotes@treehombres.com>',
         to,
-        subject: 'New quote request: ' + name + ' (' + address + ')',
+        subject: 'New quote request: ' + name + ' (' + reach + ')',
         text,
         ...(emailOk ? { reply_to: email } : {}),
       }),
