@@ -338,3 +338,6 @@ a.photo-link:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
 .helpnow a:focus-visible{outline:3px solid var(--olive);outline-offset:2px}
 .or-line{display:flex;align-items:center;gap:10px;color:#6b6f63;font-size:14px;margin:2px 0 12px}
 .or-line:before,.or-line:after{content:"";flex:1;height:1px;background:#e3dfd2}
+
+/* ---- Dec 3b: headline-style lead-in above the form fields ---- */
+.or-head{font-family:'Bitter',Georgia,serif;font-weight:700;font-size:17px;line-height:1.35;color:var(--forest);margin:4px 0 14px;padding-top:14px;border-top:1px solid #e3dfd2}
