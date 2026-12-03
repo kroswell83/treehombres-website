@@ -41,7 +41,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" href="https://fonts.gstatic.com/s/bitter/v42/rax8HiqOu8IVPmn7f4xp.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/site.css?v=20261124a" />
+  <link rel="stylesheet" href="/assets/site.css?v=20261203a" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -171,24 +171,26 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       </div>
       <div id="quote" class="hero-form">
       <form class="card" id="quoteForm" novalidate>
-        <p class="form-title">Not an emergency? Request a free quote</p>
-        <p class="form-sub">Takes about 30 seconds.</p>
+        <div class="helpnow">
+          <p class="hn-title">Need help right away?</p>
+          <div class="hn-btns">
+            <a href="tel:+15128878722" class="hn-call phone-link">📞 Call</a>
+            <a href="sms:+15128878722" class="hn-text sms-link">💬 Text</a>
+          </div>
+        </div>
+        <div class="or-line">or get a free quote</div>
         <input type="hidden" name="services" value="Emergency Tree Removal" />
         <div class="frow">
           <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required /></div>
-          <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required /></div>
+          <div><label for="f-contact">Phone or email</label><input id="f-contact" name="contact" type="text" autocomplete="tel" required /></div>
         </div>
-        <label for="f-address">Property address or town</label>
-        <input id="f-address" name="address" autocomplete="street-address" required />
-        <label for="f-details">Tell us about the job <span class="opt">(optional)</span></label>
-        <textarea id="f-details" name="details" rows="3" placeholder="How many trees, what kind, anything over the house..."></textarea>
 
         <!-- spam trap: real people never see or fill this -->
         <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off" /></div>
 
         <button type="submit" class="btn btn-primary" id="submitBtn">Get My Free Quote</button>
         <div id="formMsg" role="status" aria-live="polite"></div>
-        <p class="form-note">We'll call or text you back to set up a time to look at your trees. By sending this, you agree we can contact you about your request. <a href="/privacy">Privacy policy</a></p>
+        <p class="form-note">We'll get back to you to set up a time to look at your trees. By sending this, you agree we can contact you about your request. <a href="/privacy">Privacy policy</a></p>
       </form>
       </div>
       <div class="hero-pitch">
@@ -384,6 +386,6 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   </div>
 </footer>
 
-<script src="/assets/site.js?v=20261124a"></script>
+<script src="/assets/site.js?v=20261203a"></script>
 </body>
 </html>
